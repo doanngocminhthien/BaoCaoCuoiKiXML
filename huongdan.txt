@@ -1,0 +1,15 @@
+HƯỚNG DẪN CHẠY - Quản lý cửa hàng bán giày
+Sinh viên: Đoàn Ngọc Minh Thiện - MSV 2415053122137 - Lớp 126CNX01
+
+1. Giải nén WinformQuanLyGiay.zip, mở QuanLyGiay.sln (hoặc QuanLyGiay.csproj)
+   bằng Visual Studio 2022 trở lên (cần .NET 10), bấm F5 để chạy.
+2. Tài khoản đăng nhập:
+   - Quản lý: admin / admin123 (toàn bộ chức năng)
+   - Nhân viên: nhanvien / 123456 (chỉ xem sản phẩm, lập và in hóa đơn)
+3. Dữ liệu chính nằm trong thư mục Data (XML + XSD + XSLT).
+   Chương trình chạy bình thường mà không cần SQL Server.
+4. Riêng chức năng "Nhập từ SQL Server" (chỉ quản lý) cần SQL Server:
+   - Mở QuanLyGiay.sql bằng SSMS và bấm F5 để tạo CSDL.
+   - Tạo file ketnoi.txt cạnh QuanLyGiay.exe, nội dung một dòng, ví dụ:
+     Server=TEN_MAY_CUA_THAY;Database=QuanLyGiay;Integrated Security=True;TrustServerCertificate=True
+   - Chức năng này ghi đè XML hiện tại (có sao lưu vào Data/SaoLuu).
