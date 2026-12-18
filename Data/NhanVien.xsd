@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="NhanViens">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="NhanVien" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaNV" type="NonEmptyString"/>
+              <xs:element name="HoTen" type="NonEmptyString"/>
+              <xs:element name="SoDienThoai">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="0[0-9]{9}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ChucVu" type="NonEmptyString"/>
+              <xs:element name="TaiKhoan" type="NonEmptyString"/>
+              <xs:element name="MatKhau" type="NonEmptyString"/>
+              <xs:element name="Quyen">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="QuanLy"/>
+                    <xs:enumeration value="NhanVien"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:key name="PK_NhanVien">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="MaNV"/>
+    </xs:key>
+    <xs:unique name="UQ_NhanVien_TaiKhoan">
+      <xs:selector xpath="NhanVien"/>
+      <xs:field xpath="TaiKhoan"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>

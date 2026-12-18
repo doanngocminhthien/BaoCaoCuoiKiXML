@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="SanPhams">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="SanPham" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaSP" type="NonEmptyString"/>
+              <xs:element name="TenSP" type="NonEmptyString"/>
+              <xs:element name="MaDM" type="NonEmptyString"/>
+              <xs:element name="Hang" type="NonEmptyString"/>
+              <xs:element name="Size">
+                <xs:simpleType>
+                  <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="15"/>
+                    <xs:maxInclusive value="50"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MauSac" type="NonEmptyString"/>
+              <xs:element name="Gia">
+                <xs:simpleType>
+                  <xs:restriction base="xs:decimal">
+                    <xs:minExclusive value="0"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SoLuongTon">
+                <xs:simpleType>
+                  <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:key name="PK_SanPham">
+      <xs:selector xpath="SanPham"/>
+      <xs:field xpath="MaSP"/>
+    </xs:key>
+  </xs:element>
+</xs:schema>
